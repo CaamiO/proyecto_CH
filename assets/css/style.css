@@ -13,6 +13,15 @@ body {
     margin: 10px;
 }
 
+    /*Fondo*/
+body, main, .principal, .hero {
+    background-image: url("../img/fondo.jpg");
+    background-repeat: no-repeat;     /* evita que se repita */
+    background-size: cover;           /* ajusta al tamaño de pantalla */
+    background-position: center;      /* centra la imagen */
+    background-attachment: fixed;     /* (opcional) efecto parallax */
+}
+
 ul {
     list-style: none;
 }
@@ -26,9 +35,21 @@ a:hover {
     cursor: pointer;
 }
 
-.boton, .boton-cv, .boton-volver, .boton-enviar, .boton-contacto {
-    border: 2px solid black;
-    color: black;
+.boton, .boton-cv, .boton-enviar, .boton-contacto {
+    border: 2px solid #fff;
+    background-color: #D4AF37;
+    color: #0A1828;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #0A1828;
+}
+
+.boton-volver {
+    border: 2px solid #D4AF37;
+    background-color: #0A1828;
+    color: #fff;
     cursor: pointer;
     padding: 10px;
     border-radius: 10px;
@@ -36,34 +57,43 @@ a:hover {
 }
 
 .boton:hover, .boton-cv:hover, .boton-volver:hover, .boton-enviar:hover, .boton-contacto:hover {
-    background-color: gray;
-    
+    background-color: #d4af37bd;
+    color: #fff;    
 }
-
-
 /* /Generales */
 
 /* Encabezado */
-
-header nav ul li a {
-    color: black;
-}
-img {
-    width: 100px;
-    height: 100px;
+.navbar-brand.nabvar-logo {
+    color: #D4AF37;
+    text-decoration:none;
+    font-size: 30px;
 }
 
+.navbar-brand.nabvar-logo:hover {
+    color: #178582;
+}
+.navbar-custom {
+    background-color: #0A1828; 
+}
+
+.navbar-custom .nav-link  {
+    color: #178582;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #D4AF37
+}
 /* /Encabezado */
 
 /* Contenido principal */
 .principal {
+    color:#D4AF37;
     height: 100vh;
     display: flex;
     flex-direction: row;
     justify-content: left;
     align-items: center;
     text-align: center;
-    background: #f8f9fa;
     gap: 100px;
     margin-left: 3rem;
     margin-right: 3rem;
@@ -71,12 +101,12 @@ img {
     }
 
 main {
+    color:#D4AF37;
     display: flex;
     flex-direction: row;
     justify-content: left;
     align-items: center;
     text-align: center;
-    background: #f8f9fa;
     gap: 100px;
     margin-left: 3rem;
     margin-right: 3rem;
@@ -89,22 +119,26 @@ main > div {
 
 .imagen {
     display: flex;
-    width: 300px;
-    height: 300px;
-    background-color: beige;
-    border: 2px solid black;
     justify-content: center;
     align-items: center;
 }
 
 .imagen img {
-    width: 50px;
-    height: 50px;
+    border: 2px solid #D4AF37;
+    border-radius: 50%;
+    width: 600px;
+    height: 600px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
+/*Animacion*/ 
+.imagen img:hover {
+    transform: rotate(3deg) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
 main div h1 {
     font-size: 50px;
-    color: black;
+    color: #D4AF37;
     text-align: center;
     text-transform: uppercase;
 }
@@ -113,16 +147,17 @@ main div p {
     font-size: 18px;
 }
 .hero {
+    color:#D4AF37;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: #f8f9fa;
     padding: 30px;
     }
 
     .botones {
+
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -137,7 +172,27 @@ main div p {
         margin-left: 20px;
         margin-right: 20px;
     }
+    .card.card-custom{
+        background-color: #0A1828;
+        color: #178582;
+        border-radius: 10px;
+        border: 2px solid #fff;
+    }
+    .card-img-top {
+        height: 180px;       
+        object-fit: contain; 
+        padding: 10px;       
+    }
+    /* Animación */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
+    .principal, .hero, .card.card-custom {
+        animation: fadeIn 1s ease-in-out forwards;
+        }
+        
     .tecnologias, .proyectos {
         display: grid;
         grid-template-rows: repeat(auto-fit, 1fr);
@@ -156,17 +211,106 @@ main div p {
 
 /* Footer */
 footer {
-    background: #212529;
-    color: #fff;
+    background: #0A1828;
+    color: #178582;
     padding: 15px;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 30px;
 }
-
+footer a:hover {
+    color: #D4AF37;
+}
 footer p {
     margin: 0;
 }
 /* Footer */
 
+/* Tablets (768px - 992px) */
+@media (max-width: 992px) {
+    .principal, main {
+        flex-direction: column; 
+        gap: 40px;
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+
+    main > div {
+        width: 100%; 
+    }
+
+    .imagen img {
+        width: 400px;
+        height: 400px;
+    }
+
+    main div h1 {
+        font-size: 40px;
+    }
+
+    main div p {
+        font-size: 16px;
+    }
+
+    .botones {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+/* /Tablet */
+
+/* Celular (menos de 768px) */
+@media (max-width: 768px) {
+    body, main, .principal, .hero {
+        margin: 0;
+        padding: 10px;
+    }
+
+    .principal, main {
+        flex-direction: column;
+        gap: 30px;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    main > div {
+        width: 100%;
+    }
+
+    .imagen img {
+        width: 250px;
+        height: 250px;
+    }
+
+    main div h1 {
+        font-size: 28px;
+    }
+
+    main div p {
+        font-size: 14px;
+    }
+
+    .botones {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card.card-custom {
+        margin: 0 auto;
+        width: 90%;
+    }
+
+    .tecnologias, .proyectos {
+        grid-template-rows: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 10px;
+    }
+}
+/* /Celular */
