@@ -14,12 +14,12 @@ body {
 }
 
     /*Fondo*/
-body, main, .principal, .hero {
+body {
     background-image: url("../img/fondo.jpg");
-    background-repeat: no-repeat;     /* evita que se repita */
-    background-size: cover;           /* ajusta al tamaño de pantalla */
-    background-position: center;      /* centra la imagen */
-    background-attachment: fixed;     /* (opcional) efecto parallax */
+    background-repeat: no-repeat;     
+    background-size: cover;           
+    background-position: center;      
+    background-attachment: fixed;     
 }
 
 ul {
@@ -126,8 +126,8 @@ main > div {
 .imagen img {
     border: 2px solid #D4AF37;
     border-radius: 50%;
-    width: 600px;
-    height: 600px;
+    width: 500px;
+    height: 500px;
     transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
